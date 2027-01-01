@@ -1,0 +1,281 @@
+# MayuuniX Free Development Licence
+**MXFDL - Version 1.0 - 2026**
+
+Copyright (c) 2026 Mayuujay
+Contact: mayuujay@gmail.com
+Telephone: +27 78 595 4277
+
+## Preamble - The freedom to build
+
+Software is a tool for humanity. Knowledge grows when it is shared,
+examined, challenged, improved and passed forward.
+
+The MayuuniX Free Development Licence exists to protect the freedom
+of people to use, understand, create, modify and share software
+without unnecessary barriers.
+
+No developer should be forced into a particular platform,
+subscription, hosting service, commercial arrangement, development
+environment or software ecosystem merely to use or improve software.
+
+Our guiding principle is:
+
+"The law of the free development world is the freedom to share,
+the freedom to create and the shared human responsibility to make
+knowledge accessible."
+
+This is a statement of philosophy, not a claim that a separate
+legal jurisdiction exists.
+
+## 1. Permission to use
+
+Permission is hereby granted, free of charge, to any person or
+organisation obtaining a copy of software covered by this licence, to:
+
+- Use the software for any purpose.
+- Study, inspect, analyse and understand its operation.
+- Copy and reproduce it.
+- Modify, adapt, repair, translate and improve it.
+- Build new software using it.
+- Create forks, derivatives and independent implementations.
+- Compile, package, publish, host, mirror and distribute it.
+- Sell copies or include it in commercial products and services.
+- Integrate it into free, open-source or proprietary software.
+- Distribute modified or unmodified versions.
+- Choose separate licence terms for independently authored
+  contributions, subject to the rights and conditions applicable
+  to the original material.
+
+These permissions are worldwide, royalty-free and do not require
+registration, subscription, payment or individual approval.
+
+## 2. Source code and development freedom
+
+Where source code is provided, recipients are free to inspect,
+modify and redistribute it.
+
+No particular compiler, programming language, operating system,
+architecture, framework, build system, repository, hosting provider
+or package manager is required by this licence.
+
+Developers may use their own tools, methods, architectures and
+development philosophies.
+
+This includes experimental, minimal, monolithic, modular, portable
+and independently developed software.
+
+## 3. Hardware and operating-system freedom
+
+Software covered by this licence may be adapted for different
+hardware, operating systems and computing environments.
+
+There is no requirement to target only modern, expensive or
+high-performance hardware.
+
+Development for older computers, low-memory systems, limited
+processors, offline machines and alternative operating environments
+is expressly welcome.
+
+## 4. Modification, forks and redistribution
+
+Modified versions, forks, ports and independent derivatives
+are permitted.
+
+Developers may rename, reorganise, redesign, optimise, simplify,
+extend, replace or substantially rewrite the covered work.
+
+Redistributors must retain applicable original copyright and
+licence notices. Where substantial modifications are made,
+clearly identifying them is encouraged.
+
+No developer is required to maintain compatibility with the
+original project, contribute changes upstream, preserve its
+branding or obtain approval from its original author.
+
+## 5. Commercial freedom
+
+Commercial use and distribution are permitted.
+
+No royalty, revenue share, subscription, licensing fee or payment
+to MayuuniX or the original author is required under this licence.
+
+The software may be included in commercial applications, products,
+services, distributions and development tools.
+
+A distributor may charge for their own work, support, packaging,
+hosting, services or physical distribution.
+
+## 6. Choice of licence
+
+MayuuniX does not require every project to use this licence.
+
+Developers are free to choose an appropriate licence for their
+own independently authored software, including:
+
+- MIT
+- BSD 2-Clause and BSD 3-Clause
+- Apache License 2.0
+- GNU GPL
+- GNU LGPL
+- GNU AGPL
+- Mozilla Public License
+- Other free, open-source, proprietary or independently written
+  licence terms.
+
+A developer who does not agree with this licence may choose
+another licence for work they own or are authorised to relicense.
+
+This permission does not grant the right to remove or replace
+the licence of third-party material without the necessary rights
+or permission.
+
+Where a work combines material under different licences,
+the applicable licence obligations and compatibility requirements
+must be respected.
+
+## 7. Documentation and development conventions
+
+Developers may write documentation in any format, language,
+structure or style they choose.
+
+MayuuniX recommends documentation that is concise, readable,
+practical, technically accurate and easy to maintain.
+
+These recommendations are guidance, not compulsory licence
+conditions.
+
+No developer is required to adopt MayuuniX documentation
+conventions, naming systems, architecture or development tools.
+
+## 8. Independence and freedom from platform restrictions
+
+Use of covered software does not require participation in MayuuniX.
+
+This licence does not require:
+
+- An online account or user registration.
+- A MayuuniX account, repository or hosting service.
+- A subscription or paid membership.
+- Online activation or a permanent network connection.
+- Compulsory telemetry, usage reporting or tracking.
+- A particular package format or distribution channel.
+- Permission to create independent forks or competing projects.
+
+Nothing in this licence prevents a developer from voluntarily
+offering accounts, hosting, support or paid services.
+
+## 9. Attribution and original ownership
+
+Original authors retain ownership of their respective copyrights.
+
+This licence grants permissions; it does not transfer copyright
+ownership.
+
+Existing copyright notices, licence notices and legally required
+attribution must be preserved.
+
+Promotional advertising, mandatory interface acknowledgements
+and compulsory links to MayuuniX are not required by this licence.
+
+Recognition of original authors and contributors is encouraged
+as a matter of respect and development integrity.
+
+No person is required to endorse MayuuniX or claim official
+affiliation.
+
+## 10. Third-party materials
+
+This licence applies only to material for which the copyright
+holder has the necessary rights to grant these permissions.
+
+Third-party libraries, code, documentation, fonts, images, assets
+and other incorporated materials may remain subject to their
+own licences.
+
+Redistributors are responsible for identifying and respecting
+those separate terms.
+
+The inclusion of third-party software does not automatically
+change its original licence.
+
+## 11. Contributor rights and patents
+
+Each contributor retains copyright ownership of their original
+contributions unless they expressly agree otherwise.
+
+By distributing a contribution under this licence, the contributor
+grants recipients the permissions necessary to use, modify and
+redistribute that contribution under this licence.
+
+To the extent that a contributor has the right to grant them,
+the contributor also grants a worldwide, royalty-free,
+non-exclusive patent licence for patent claims necessarily
+infringed by their contribution alone or by its combination
+with the work to which it was submitted.
+
+This section does not grant rights to patents or material that
+a contributor does not own or have authority to license.
+
+## 12. No warranty
+
+The software is provided "AS IS", without warranties or conditions
+of any kind, express or implied, to the fullest extent permitted
+by applicable law.
+
+This includes, without limitation, warranties of merchantability,
+fitness for a particular purpose, accuracy, reliability and
+non-infringement.
+
+Recipients are responsible for evaluating the software and
+determining its suitability for their intended use.
+
+## 13. Liability
+
+There is no fixed monetary liability ceiling under this licence.
+
+No arbitrary financial cap, including a ten-billion-unit
+monetary ceiling, is imposed.
+
+To the fullest extent permitted by applicable law, the authors
+and contributors are not liable for claims, damages or other
+liabilities arising from the software or its use.
+
+Nothing in this licence excludes or limits liability where
+applicable law does not permit that exclusion or limitation.
+
+## 14. Trademarks and identity
+
+This licence does not grant permission to use MayuuniX names,
+logos or trademarks in a manner that falsely suggests endorsement,
+sponsorship or official affiliation.
+
+Copyright permissions and trademark permissions are separate.
+
+Independent forks and derivatives may identify themselves
+independently, provided they do not misrepresent their origin.
+
+## 15. Applicable law and interpretation
+
+This licence does not designate a particular country, state
+or territory as its chosen governing-law jurisdiction.
+
+Its guiding philosophy is the shared freedom of the free-software
+and open-source development community.
+
+The interpretation and enforceability of this licence remain
+subject to applicable mandatory law.
+
+## 16. Acceptance and freedom
+
+By exercising the permissions granted under this licence,
+recipients agree to comply with its applicable conditions.
+
+Anyone who does not wish to accept these terms is free not to
+exercise the permissions granted here and may instead develop
+and distribute independently authored work under a licence
+of their choosing.
+
+No part of this licence is intended to establish permanent
+control over the future development of software.
+
+**MayuuniX - Build freely. Share freely. Improve freely.**

@@ -1,0 +1,9 @@
+.mvcs/
+.git/
+build/
+--*.extracted/
+*.bak
+*.pregui-bak
+*.pre-experimental-bak
+*.prerefresh-bak
+CONSTITUTIONAL_FOUNDATION

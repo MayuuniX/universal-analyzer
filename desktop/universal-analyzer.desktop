@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Universal Analyzer
+GenericName=Project Analyzer
+Comment=MayuuniX project-study workbench
+Exec=universal-analyzer
+Icon=universal-analyzer
+Terminal=false
+Categories=Development;Utility;GTK;
+StartupNotify=true
+StartupWMClass=universal-analyzer

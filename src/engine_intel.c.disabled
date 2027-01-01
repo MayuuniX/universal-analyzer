@@ -1,0 +1,236 @@
+#include "analyzer.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include <errno.h>
+#include <dirent.h>
+#include <sys/stat.h>
+#include <libgen.h>
+
+#define APATH_MAX 4096
+
+static const char *skip_dirs[] = {
+    ".hg", ".mvcs", ".git", ".cache", ".local",
+    "node_modules", "__pycache__", "build", "target",
+};
+
+static int should_skip(const char *name) {
+    for (size_t i = 0; i < sizeof skip_dirs / sizeof skip_dirs[0]; i++)
+        if (strcmp(name, skip_dirs[i]) == 0) return 1;
+    return 0;
+}
+
+static const char *project_markers[] = {
+    ".mvcs", ".hg", ".git",
+    "Makefile", "makefile", "build.sh",
+    "CMakeLists.txt", "Cargo.toml",
+    "package.json", "pyproject.toml", "go.mod",
+};
+
+static int is_project_dir(const char *path) {
+    char buf[APATH_MAX];
+    for (size_t i = 0; i < sizeof project_markers / sizeof project_markers[0]; i++) {
+        snprintf(buf, sizeof buf, "%s/%s", path, project_markers[i]);
+        struct stat st;
+        if (stat(buf, &st) == 0) return 1;
+    }
+    snprintf(buf, sizeof buf, "%s/src", path);
+    struct stat st;
+    if (stat(buf, &st) == 0 && S_ISDIR(st.st_mode)) return 1;
+    return 0;
+}
+
+static const char *ext_of(const char *name) {
+    const char *dot = strrchr(name, '.');
+    return dot ? dot : "";
+}
+
+static void classify_into(const char *name, ComponentCounts *c) {
+    const char *e = ext_of(name);
+    if (!*e) { c->unknown++; return; }
+    
+    /* source */
+    if (!strcasecmp(e,".c") || !strcasecmp(e,".h") ||
+        !strcasecmp(e,".cpp") || !strcasecmp(e,".hpp") ||
+        !strcasecmp(e,".cc") || !strcasecmp(e,".cxx") ||
+        !strcasecmp(e,".rs") || !strcasecmp(e,".go") ||
+        !strcasecmp(e,".py") || !strcasecmp(e,".js") ||
+        !strcasecmp(e,".ts") || !strcasecmp(e,".sh") ||
+        !strcasecmp(e,".rb") || !strcasecmp(e,".java") ||
+        !strcasecmp(e,".kt") || !strcasecmp(e,".php") ||
+        !strcasecmp(e,".swift") || !strcasecmp(e,".m") ||
+        !strcasecmp(e,".zig") || !strcasecmp(e,".lua"))
+        { c->source++; return; }
+    
+    /* config / build */
+    if (!strcasecmp(e,".toml") || !strcasecmp(e,".yaml") ||
+        !strcasecmp(e,".yml") || !strcasecmp(e,".json") ||
+        !strcasecmp(e,".ini") || !strcasecmp(e,".conf") ||
+        !strcasecmp(e,".cfg") || !strcasecmp(e,".mk") ||
+        !strcasecmp(e,".cmake"))
+        { c->config++; return; }
+    if (strstr(name, "Makefile") || strstr(name, "makefile") ||
+        strstr(name, "CMakeLists") || strstr(name, ".mk"))
+        { c->config++; return; }
+    
+    /* doc */
+    if (!strcasecmp(e,".md") || !strcasecmp(e,".txt") ||
+        !strcasecmp(e,".rst") || !strcasecmp(e,".pdf") ||
+        !strcasecmp(e,".html") || !strcasecmp(e,".htm"))
+        { c->doc++; return; }
+    
+    /* image */
+    if (!strcasecmp(e,".png") || !strcasecmp(e,".jpg") ||
+        !strcasecmp(e,".jpeg") || !strcasecmp(e,".gif") ||
+        !strcasecmp(e,".svg") || !strcasecmp(e,".webp") ||
+        !strcasecmp(e,".bmp") || !strcasecmp(e,".ico"))
+        { c->image++; return; }
+    
+    /* media */
+    if (!strcasecmp(e,".mp3") || !strcasecmp(e,".wav") ||
+        !strcasecmp(e,".flac") || !strcasecmp(e,".ogg") ||
+        !strcasecmp(e,".mp4") || !strcasecmp(e,".mkv") ||
+        !strcasecmp(e,".webm") || !strcasecmp(e,".avi"))
+        { c->media++; return; }
+    
+    /* archive */
+    if (!strcasecmp(e,".zip") || !strcasecmp(e,".tar") ||
+        !strcasecmp(e,".gz") || !strcasecmp(e,".tgz") ||
+        !strcasecmp(e,".xz") || !strcasecmp(e,".7z") ||
+        !strcasecmp(e,".bz2"))
+        { c->archive++; return; }
+    
+    /* binary */
+    if (!strcasecmp(e,".so") || !strcasecmp(e,".a") ||
+        !strcasecmp(e,".o") || !strcasecmp(e,".exe") ||
+        !strcasecmp(e,".bin") || !strcasecmp(e,".deb"))
+        { c->binary++; return; }
+    
+    /* data */
+    if (!strcasecmp(e,".csv") || !strcasecmp(e,".tsv") ||
+        !strcasecmp(e,".xml") || !strcasecmp(e,".db") ||
+        !strcasecmp(e,".sqlite") || !strcasecmp(e,".parquet"))
+        { c->data++; return; }
+    
+    c->unknown++;
+}
+
+static void scan_project_files(const char *dir, int depth, finding_cb cb,
+                                void *user, ComponentCounts *c) {
+    if (depth > 20) return;
+    DIR *d = opendir(dir);
+    if (!d) return;
+    struct dirent *de;
+    while ((de = readdir(d))) {
+        if (de->d_name[0] == '.' &&
+            (de->d_name[1] == 0 || (de->d_name[1] == '.' && de->d_name[2] == 0)))
+            continue;
+        if (should_skip(de->d_name)) continue;
+        char path[APATH_MAX];
+        int n = snprintf(path, sizeof path, "%s/%s", dir, de->d_name);
+        if (n < 0 || (size_t)n >= sizeof path) continue;
+        struct stat st;
+        if (lstat(path, &st) != 0) continue;
+        if (S_ISDIR(st.st_mode)) {
+            scan_project_files(path, depth+1, cb, user, c);
+        } else if (S_ISREG(st.st_mode)) {
+            classify_into(de->d_name, c);
+            if (cb) {
+                char detail[64];
+                snprintf(detail, sizeof detail, "size=%ld", (long)st.st_size);
+                Finding f = { "file", path, detail, CONF_CONFIRMED };
+                cb(&f, user);
+            }
+        }
+    }
+    closedir(d);
+}
+
+void analyzer_counts_reset(ComponentCounts *c) {
+    if (c) memset(c, 0, sizeof *c);
+}
+
+Verdict analyzer_verdict(const ComponentCounts *c) {
+    if (!c) return VERDICT_UNKNOWN;
+    unsigned long total = c->source + c->config + c->doc + c->image
+                        + c->media + c->archive + c->binary + c->data + c->unknown;
+    if (total == 0) return VERDICT_UNKNOWN;
+    if (c->source > 0) return VERDICT_HEALTHY;
+    if (c->binary > 0 && c->source == 0) return VERDICT_AT_RISK;
+    return VERDICT_NEEDS_ATTENTION;
+}
+
+const char *analyzer_verdict_name(Verdict v) {
+    switch (v) {
+    case VERDICT_HEALTHY:        return "healthy";
+    case VERDICT_NEEDS_ATTENTION:return "needs_attention";
+    case VERDICT_AT_RISK:        return "at_risk";
+    default:                     return "unknown";
+    }
+}
+
+int analyzer_analyze_project(const char *root, finding_cb cb, void *user,
+                              ComponentCounts *counts) {
+    if (!root || !counts) return -1;
+    analyzer_counts_reset(counts);
+    /* build marker */
+    const char *builds[] = { "Makefile","makefile","build.sh","CMakeLists.txt",
+                             "Cargo.toml","package.json","pyproject.toml","go.mod" };
+    for (size_t i = 0; i < sizeof builds / sizeof builds[0]; i++) {
+        char p[APATH_MAX];
+        snprintf(p, sizeof p, "%s/%s", root, builds[i]);
+        struct stat st;
+        if (stat(p, &st) == 0) { counts->has_build = 1; break; }
+    }
+    scan_project_files(root, 0, cb, user, counts);
+    return 0;
+}
+
+static void fill_project(Project *p, const char *path) {
+    memset(p, 0, sizeof *p);
+    snprintf(p->path, sizeof p->path, "%s", path);
+    /* name = basename */
+    const char *slash = strrchr(path, '/');
+    const char *base = slash ? slash + 1 : path;
+    snprintf(p->name, sizeof p->name, "%s", base);
+}
+
+static void find_projects_rec(const char *dir, Project *out, int max,
+                               int *n, int depth) {
+    if (depth > 3 || *n >= max) return;
+    if (is_project_dir(dir)) {
+        fill_project(&out[*n], dir);
+        (*n)++;
+        return;  /* don't descend further */
+    }
+    DIR *d = opendir(dir);
+    if (!d) return;
+    struct dirent *de;
+    while ((de = readdir(d))) {
+        if (de->d_name[0] == '.' &&
+            (de->d_name[1] == 0 || (de->d_name[1] == '.' && de->d_name[2] == 0)))
+            continue;
+        if (should_skip(de->d_name)) continue;
+        char path[APATH_MAX];
+        int m = snprintf(path, sizeof path, "%s/%s", dir, de->d_name);
+        if (m < 0 || (size_t)m >= sizeof path) continue;
+        struct stat st;
+        if (lstat(path, &st) != 0) continue;
+        if (S_ISDIR(st.st_mode)) find_projects_rec(path, out, max, n, depth+1);
+    }
+    closedir(d);
+}
+
+int analyzer_find_projects(const char *root, Project *out, int max) {
+    if (!root || !out || max < 1) return 0;
+    int n = 0;
+    /* first: is root itself a project? */
+    if (is_project_dir(root)) {
+        fill_project(&out[n], root);
+        n++;
+        return n;
+    }
+    find_projects_rec(root, out, max, &n, 0);
+    return n;
+}

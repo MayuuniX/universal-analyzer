@@ -1,0 +1,23 @@
+#ifndef I18N_H
+#define I18N_H
+
+typedef enum {
+    S_TITLE = 0, S_SCAN, S_ABOUT, S_SETTINGS, S_EXIT, S_PROJECTS,
+    S_NO_PROJECTS, S_CLICK_PROJECT, S_ABOUT_TITLE, S_CREATOR,
+    S_USAGE, S_WHAT_IT_DOES, S_THEME, S_LANGUAGE, S_CLOSE, S_APPLY,
+    S_CPU, S_RAM, S_NETWORK, S_ONLINE, S_OFFLINE, S_COMPONENTS,
+    S_VERDICT, S_SOURCE, S_CONFIG, S_DOC, S_IMAGE, S_MEDIA,
+    S_ARCHIVE, S_BINARY, S_DATA, S_OTHER, S_CONFIDENCE,
+    S_SCAN_ROOT, S_SCAN_DONE, S_LOADING, S_TOTAL_FILES,
+    S_TOTAL_DIRS, S_PRIMARY_LANG, S_LANG_EN, S_LANG_ZU,
+    S_LANG_ZH, S_LANG_PT, S_LANG_SN, S_COUNT
+} I18nKey;
+
+#define I18N_NLANG 5
+
+void        i18n_set(int lang);
+int         i18n_lang(void);
+const char *i18n(I18nKey k);
+const char *i18n_lang_name(int lang);
+
+#endif

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Dark background -->
+  <rect width="128" height="128" rx="24" fill="#0d1117"/>
+  
+  <!-- Outer Ring (Lens) -->
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#58a6ff" stroke-width="4" opacity="0.8"/>
+  <circle cx="64" cy="64" r="36" fill="none" stroke="#58a6ff" stroke-width="1.5" opacity="0.4"/>
+  
+  <!-- The 'A' / Analzyer shape (Circuit) -->
+  <path d="M 44 88 L 64 36 L 84 88" fill="none" stroke="#58a6ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="54" y1="68" x2="74" y2="68" stroke="#58a6ff" stroke-width="6" stroke-linecap="round"/>
+  
+  <!-- The 'Eye' / Pupil center -->
+  <circle cx="64" cy="64" r="8" fill="#e3b341"/>
+  
+  <!-- Crosshairs -->
+  <line x1="64" y1="8" x2="64" y2="20" stroke="#58a6ff" stroke-width="2" opacity="0.6"/>
+  <line x1="64" y1="108" x2="64" y2="120" stroke="#58a6ff" stroke-width="2" opacity="0.6"/>
+  <line x1="8" y1="64" x2="20" y2="64" stroke="#58a6ff" stroke-width="2" opacity="0.6"/>
+  <line x1="108" y1="64" x2="120" y2="64" stroke="#58a6ff" stroke-width="2" opacity="0.6"/>
+</svg>
