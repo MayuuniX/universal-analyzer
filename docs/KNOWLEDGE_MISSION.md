@@ -139,12 +139,21 @@ knowledge.
 ### Universal Forge
 
 Provides a broader desktop development and resource-management
-environment, including AI data and repository-related modules.
+environment, including its own harvesting, AI data processing and
+corpus-generation functionality.
+
+Universal Forge creates AI corpus chunks from collected material.
+It is therefore an active knowledge-production component, not merely
+a destination or consumer of Universal Analyzer output.
+
+Its corpus-generation work complements Universal Analyzer's
+application-study and technical-knowledge extraction pipeline.
 
 ### Grobe and GUFF
 
 Provide the local knowledge and AI environment into which collected
-corpus material can be made available.
+corpus material from Universal Analyzer and Universal Forge can be
+made available for retrieval and further development.
 
 These applications remain independent projects. Their shared data
 locations are integration points, not a reason to merge their identities
@@ -200,7 +209,9 @@ capabilities.
 ## 9. Development Direction
 
 The long-term development direction is to build a reliable local
-software-knowledge factory.
+software-knowledge factory in which Universal Analyzer and Universal
+Forge both contribute to corpus production through their distinct
+responsibilities.
 
 Priorities include:
 
